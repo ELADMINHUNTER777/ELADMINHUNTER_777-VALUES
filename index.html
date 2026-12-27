@@ -1,250 +1,247 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="viewport" content="width=device-width, initial-scale=1">
 <title>ELADMINHUNTER_777BLOXFRUITVALUES</title>
 <style>
-:root{--red:#ff303b;--bg:#09090d;--panel:#15151d;--muted:#999}
+:root{--bg:#090909;--panel:#151515;--red:#ed2525;--muted:#999;--line:#292929;--green:#25c878}
 *{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:white;font-family:Arial,sans-serif}
-header{padding:24px 16px;background:linear-gradient(135deg,#24070b,#101018);border-bottom:2px solid var(--red)}
-.logo{font-size:23px;font-weight:900;color:white;overflow-wrap:anywhere}
-.logo span{color:var(--red)}
-header p{color:#bbb;font-size:13px}
-nav{display:flex;gap:8px;overflow-x:auto;padding:12px;background:#101016;position:sticky;top:0;z-index:5}
-button{background:#252530;color:white;border:1px solid #393945;border-radius:9px;padding:11px 14px;font-weight:bold;cursor:pointer}
-button.active,button:hover{background:var(--red);border-color:var(--red)}
-main{padding:15px;max-width:1100px;margin:auto}
-h2{font-size:20px}
-input,select{background:#20202a;color:white;border:1px solid #41414e;border-radius:9px;padding:12px;width:100%;margin:5px 0}
-.tools{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:12px 0}
-.tabs{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0}
-.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(145px,1fr));gap:10px}
-.card{background:var(--panel);border:1px solid #30303b;border-radius:12px;padding:13px}
-.card h3{font-size:15px;margin:0 0 10px}
-.value{font-size:21px;color:#ff515a;font-weight:900}
-.small{font-size:12px;color:#aaa;margin-top:7px}
-.tag{display:inline-block;background:#302027;color:#ff9ba0;border-radius:5px;padding:4px 7px;font-size:10px;margin-top:7px}
-.section{background:var(--panel);border:1px solid #30303b;padding:15px;border-radius:13px;margin:15px 0}
-.result{font-size:20px;font-weight:bold;margin-top:12px}
-footer{text-align:center;padding:25px;color:#888;font-size:12px}
-.hidden{display:none}
-.notice{color:#ffcf75;font-size:12px;line-height:1.5}
-@media(max-width:500px){.tools{grid-template-columns:1fr}.logo{font-size:19px}}
+body{margin:0;background:var(--bg);color:#fff;font-family:Arial,sans-serif}
+header{padding:24px 15px;text-align:center;background:linear-gradient(130deg,#260000,#111,#370000);border-bottom:2px solid var(--red)}
+header h1{font-size:23px;margin:0;color:#ff3939}
+header p{color:#ccc;font-size:12px}
+nav{display:flex;gap:7px;padding:12px;overflow-x:auto;background:#101010;position:sticky;top:0;z-index:5}
+nav button,.btn{background:#242424;color:white;border:1px solid #444;border-radius:8px;padding:11px 14px;white-space:nowrap;cursor:pointer}
+nav button.active,.btn.primary{background:#a90000;border-color:#f33}
+main{max-width:1100px;margin:auto;padding:15px}
+section{display:none}
+section.active{display:block}
+h2{font-size:22px}
+h3{font-size:16px}
+.muted,.note{color:var(--muted);font-size:12px;line-height:1.5}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(145px,1fr));gap:10px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:13px}
+.card .emoji{font-size:28px}
+.card h3{margin:7px 0}
+.value{font-size:18px;color:#ff5555;font-weight:bold}
+.demand{font-size:12px;color:#ffc45c}
+input,select,textarea{background:#101010;color:white;border:1px solid #444;border-radius:8px;padding:12px;width:100%;margin:5px 0}
+textarea{min-height:125px}
+.row{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.row>*{flex:1;min-width:100px}
+.search{margin:12px 0}
+table{width:100%;border-collapse:collapse;font-size:13px}
+td,th{padding:10px;border-bottom:1px solid #333;text-align:left}
+.table-wrap{overflow-x:auto}
+.trade-side{background:#151515;padding:12px;border-radius:12px;min-width:0;flex:1}
+.trade-item{display:flex;justify-content:space-between;align-items:center;gap:5px;padding:8px 0;border-bottom:1px solid #333;font-size:13px}
+.trade-item button{background:#600;color:white;border:0;border-radius:5px;padding:5px}
+.result{padding:16px;background:#1b1b1b;border-radius:10px;text-align:center;margin-top:12px}
+.big{font-size:24px;font-weight:bold}
+footer{text-align:center;padding:30px;color:#777;font-size:12px}
+.hidden{display:none!important}
 </style>
 </head>
 <body>
 <header>
- <div class="logo">ELADMINHUNTER<span>_777</span>BLOXFRUITVALUES</div>
- <p>YOUR BLOX FRUITS TRADING VALUE HUB</p>
- <p>Fruits • Permanents • Skins • Gamepasses • Mutations</p>
+<h1>ELADMINHUNTER_777</h1>
+<p>BLOX FRUITS VALUES • TRADING • MUTATIONS • CALCULATOR</p>
 </header>
 
 <nav>
- <button class="active" onclick="showPage('values',this)">Values</button>
- <button onclick="showPage('calculator',this)">Trade Calculator</button>
- <button onclick="showPage('admin',this)">Admin Panel</button>
+<button class="active" data-tab="home">Home</button>
+<button data-tab="fruits">Fruits</button>
+<button data-tab="permanent">Perm Fruits</button>
+<button data-tab="calculator">Calculator</button>
+<button data-tab="skins">Skins</button>
+<button data-tab="mutations">Mutations</button>
+<button data-tab="gamepasses">Gamepasses</button>
+<button data-tab="admin">Data Editor</button>
 </nav>
 
 <main>
-<div id="values">
- <h2>ITEM VALUE LIST</h2>
- <input id="search" placeholder="Search fruits, skins, gamepasses..." oninput="render()">
- <div class="tabs">
-  <button class="active" onclick="setCategory('Fruits',this)">Fruits</button>
-  <button onclick="setCategory('Skins',this)">Skins</button>
-  <button onclick="setCategory('Gamepasses',this)">Gamepasses</button>
-  <button onclick="setCategory('Mutations',this)">Mutations</button>
- </div>
- <div class="tabs" id="versionTabs">
-  <button class="active" onclick="setVersion('regular',this)">Regular</button>
-  <button onclick="setVersion('perm',this)">Permanent</button>
- </div>
- <p class="notice">Values are community trading estimates, not official Roblox prices. Unverified values are intentionally left blank.</p>
- <div id="cards" class="cards"></div>
+<section id="home" class="active">
+<h2>Welcome, Trader!</h2>
+<p class="muted">Your Blox Fruits trading companion.</p>
+<div class="grid">
+<div class="card"><div class="emoji">🍎</div><h3>Fruit Values</h3><p>Browse fruit trading data.</p><button class="btn" onclick="showTab('fruits')">Explore</button></div>
+<div class="card"><div class="emoji">⚖️</div><h3>Trade Calculator</h3><p>Compare both trade sides.</p><button class="btn" onclick="showTab('calculator')">Calculate</button></div>
+<div class="card"><div class="emoji">🎨</div><h3>Mutations</h3><p>Explore fruit variations.</p><button class="btn" onclick="showTab('mutations')">Explore</button></div>
+<div class="card"><div class="emoji">💎</div><h3>Gamepasses</h3><p>Check Robux catalogue.</p><button class="btn" onclick="showTab('gamepasses')">Explore</button></div>
 </div>
+<div class="card" style="margin-top:15px">
+<h3>Important value notice</h3>
+<p class="note">Values are community trading estimates, not official Roblox prices. Unverified values are displayed as unverified. Values can change at any time.</p>
+</div>
+</section>
 
-<div id="calculator" class="hidden">
- <h2>TRADE CALCULATOR</h2>
- <p class="small">Enter the total values of both sides in millions (M).</p>
- <div class="section">
-  <h3>Your Offer</h3>
-  <input id="yourValue" type="number" min="0" placeholder="Your total value (M)">
- </div>
- <div class="section">
-  <h3>Their Offer</h3>
-  <input id="theirValue" type="number" min="0" placeholder="Their total value (M)">
- </div>
- <button onclick="calculate()">CALCULATE TRADE</button>
- <div id="tradeResult" class="result"></div>
- <p class="small">This is a value comparison, not a guarantee of a fair trade. Demand and player preferences matter too.</p>
+<section id="fruits">
+<h2>🍎 Normal Fruits</h2>
+<div class="row">
+<input id="fruitSearch" class="search" placeholder="Search fruit..." oninput="renderFruits()">
+<select id="fruitSort" onchange="renderFruits()"><option value="name">Sort by name</option><option value="value">Sort by value</option></select>
 </div>
+<div id="fruitGrid" class="grid"></div>
+</section>
 
-<div id="admin" class="hidden">
- <h2>ADMIN VALUE EDITOR</h2>
- <div class="section">
-  <p class="notice">This editor saves changes only in this browser on this device. It does not update the public website for everyone. To publish changes, update the website code in GitHub and commit it.</p>
-  <label>Choose item</label>
-  <select id="editItem"></select>
-  <label>Regular trading value (M)</label>
-  <input id="editValue" type="number" placeholder="Example: 510">
-  <label>Permanent trading value (M)</label>
-  <input id="editPerm" type="number" placeholder="Enter verified value">
-  <label>Demand (1 to 10)</label>
-  <input id="editDemand" type="number" min="1" max="10" placeholder="Example: 8">
-  <label>Robux shop price</label>
-  <input id="editRobux" type="number" placeholder="Official Robux price">
-  <button onclick="saveEdit()">SAVE LOCAL UPDATE</button>
-  <p id="saved" class="small"></p>
- </div>
+<section id="permanent">
+<h2>✨ Permanent Fruits</h2>
+<p class="muted">Permanent trading values are separate from physical fruit values.</p>
+<div id="permGrid" class="grid"></div>
+</section>
+
+<section id="calculator">
+<h2>⚖️ Trade Calculator</h2>
+<p class="muted">Add fruits to each side. Only verified numeric values are included in totals.</p>
+<div class="row">
+<div class="trade-side">
+<h3>YOUR OFFER</h3>
+<select id="leftSelect"></select>
+<button class="btn primary" onclick="addTrade('left')">+ Add fruit</button>
+<div id="leftItems"></div>
+<p>Total: <b id="leftTotal">0</b></p>
 </div>
+<div class="trade-side">
+<h3>THEIR OFFER</h3>
+<select id="rightSelect"></select>
+<button class="btn primary" onclick="addTrade('right')">+ Add fruit</button>
+<div id="rightItems"></div>
+<p>Total: <b id="rightTotal">0</b></p>
+</div>
+</div>
+<div class="result">
+<div id="tradeResult" class="big">Add fruits to compare</div>
+<p id="tradeDifference" class="muted"></p>
+<p class="note">W/F/L is an estimate based on the values entered, not a guaranteed trade recommendation.</p>
+</div>
+</section>
+
+<section id="skins">
+<h2>🎨 Fruit Skins</h2>
+<p class="muted">Skins are visual appearances. They are not mutations.</p>
+<div id="skinGrid" class="grid"></div>
+</section>
+
+<section id="mutations">
+<h2>🧬 Fruit Mutations</h2>
+<p class="muted">Mutations are separate from skins. This catalogue is a framework; individual mutation details need verification.</p>
+<div id="mutationGrid" class="grid"></div>
+</section>
+
+<section id="gamepasses">
+<h2>💎 Gamepasses & Robux</h2>
+<div id="passGrid" class="grid"></div>
+</section>
+
+<section id="admin">
+<h2>🛠️ Bulk Data Editor</h2>
+<div class="card">
+<p><b>Local editor notice:</b> This editor saves data only in this browser. It is NOT a secure admin login and changes do NOT automatically publish to other players.</p>
+<p class="note">For public updates, edit the website's data and commit it to GitHub. Never put passwords or private information in this public HTML file.</p>
+<button class="btn" onclick="exportData()">Export data JSON</button>
+<label for="jsonInput">Import edited JSON data</label>
+<textarea id="jsonInput" placeholder="Paste exported JSON here..."></textarea>
+<button class="btn primary" onclick="importData()">Import data</button>
+<button class="btn" onclick="resetData()">Reset to original data</button>
+<p id="adminMessage" class="muted"></p>
+</div>
+</section>
 </main>
 
 <footer>
- ELADMINHUNTER_777BLOXFRUITVALUES<br>
- Independent fan-made value project. Not affiliated with Roblox or Blox Fruits.
+ELADMINHUNTER_777BLOXFRUITVALUES<br>
+Independent community project • Not affiliated with Roblox or Blox Fruits.
 </footer>
 
 <script>
-const fruits = [
-["Dragon (West)",3060,8],["Dragon (East)",2550,8],
-["Kitsune",510,10],["Magnet",340,8],["Venom",140,6],
-["Control",90,7],["Tiger",80,7],["Yeti",70,6],
-["Gas",60,10],["Dough",30,10],["Lightning",20,6],
-["T-Rex",20,8],["Pain",10,5],["Gravity",10,5],
-["Mammoth",10,5],["Spirit",10,7],["Portal",10,10],
-["Buddha",10,10],["Shadow",6.5,5],["Blizzard",5,5],
-["Phoenix",2.75,3],["Sound",2.5,4],["Creation",2,2],
-["Spider",1.5,2],["Love",null,null],["Magma",null,null],
-["Quake",null,null],["Eagle",null,null],["Ghost",null,null],
-["Light",null,null],["Rubber",null,null],["Diamond",null,null],
-["Ice",null,null],["Sand",null,null],["Dark",null,null],
-["Flame",null,null],["Smoke",null,null],["Spike",null,null],
-["Bomb",null,null],["Spring",null,null],["Blade",null,null],
-["Spin",null,null],["Rocket",null,null]
-].map(x=>({name:x[0],cat:"Fruits",value:x[1],perm:null,demand:x[2],robux:null}));
-
-const skins = [
-"Galaxy Empyrean (Kitsune)","Empyrean (Kitsune)","Ember Dragon (West)",
-"Parrot Eagle","Meme-Meme","Purple Lightning","Ravenous Venom",
-"Super Spirit Pain","Arcsteel Magnet","Snow Leopard Tiger",
-"Runic Fiend (Yeti)","Divine Portal","Dog Blade","Red Lightning",
-"Fiend (Yeti)","Werewolf (Tiger)","Celestial Pain","Daydream Portal",
-"Frostbound Dragon (North)","Frosty (Frame Break)","Doghouse (Frame Break)",
-"Vibes (Frame Break)","Rabid Dog Blade","Bluesteel Rocket","Azura Bomb",
-"Celebration Bomb","Dragon Token","Eclipse Dragon","Emerald Diamond",
-"Frustration Pain","Glacier Eagle","Green Lightning","Hellfire (Gas)",
-"Lime Blade","Matrix Eagle","Moonstone Ice","Nuclear Bomb",
-"Permanent Dragon Token","Requiem Eagle","Rose Quartz Diamond",
-"Ruby Diamond","Sadness Pain","Scarlet Ghost","Starlight Gravity",
-"Sundown Dark","Thermite Bomb","Topaz Diamond","Torment Pain","Yellow Lightning"
-].map((n,i)=>({name:n,cat:"Skins",
-value:({"Galaxy Empyrean (Kitsune)":11400,"Empyrean (Kitsune)":8680,
-"Ember Dragon (West)":8340,"Parrot Eagle":8340,"Meme-Meme":6810,
-"Purple Lightning":6300,"Ravenous Venom":3910,"Super Spirit Pain":3450,
-"Arcsteel Magnet":3340,"Snow Leopard Tiger":2550,
-"Runic Fiend (Yeti)":2550,"Divine Portal":2400,"Dog Blade":2070,
-"Red Lightning":2070,"Fiend (Yeti)":1240,"Werewolf (Tiger)":1240,
-"Celestial Pain":930,"Daydream Portal":850}[n]??null),
-perm:null,demand:null,robux:null}));
-
-const passes = [
-["Fruit Notifier",2790,9],["Mythical Scrolls",1200,4],
-["Dark Blade",825,9],["Legendary Scrolls",480,3],
-["2x Mastery",300,10],["2x Money",300,10],
-["+1 Fruit Storage",270,10],["2x Boss Drops",180,8],
-["Fast Boats",180,9]
-].map(x=>({name:x[0],cat:"Gamepasses",value:x[1],perm:null,demand:x[2],robux:null}));
-
-let data=[...fruits,...skins,...passes];
-let category="Fruits",version="regular";
-let overrides={};
-try{overrides=JSON.parse(localStorage.getItem("eladminValues")||"{}")}catch(e){}
-
-function getItem(item){
- return {...item,...(overrides[item.name]||{})};
+const original = {
+fruits:[
+["Rocket","🚀"],["Spin","🌀"],["Blade","⚔️"],["Spring","🌱"],["Bomb","💣"],["Smoke","💨"],["Spike","📌"],["Flame","🔥"],["Falcon","🦅"],["Ice","❄️"],["Sand","🏜️"],["Dark","🌑"],["Diamond","💎"],["Light","✨"],["Rubber","🟠"],["Barrier","🛡️"],["Ghost","👻"],["Magma","🌋"],["Quake","🌊"],["Buddha","🙏"],["Love","❤️"],["Spider","🕷️"],["Sound","🎵"],["Phoenix","🔥"],["Portal","🌀"],["Rumble","⚡"],["Pain","💥"],["Blizzard","🌨️"],["Gravity","🌌"],["Mammoth","🦣"],["T-Rex","🦖"],["Dough","🍩"],["Shadow","🌑"],["Venom","🐍"],["Control","🎮"],["Gas","☁️"],["Spirit","👻"],["Leopard","🐆"],["Yeti","❄️"],["Kitsune","🦊"],["Dragon East","🐉"],["Dragon West","🐲"]
+].map(([name,icon])=>({name,icon,value:null,demand:"Unverified",verified:false})),
+skins:[
+"Default","Yellow Lightning","Purple Lightning","Blue Lightning","Red Lightning","Green Lightning","Ember","Other colour variants"
+].map(name=>({name,value:null,verified:false})),
+mutations:[
+"Colour mutation","Movement mutation","Visual effect mutation","Other mutation"
+].map(name=>({name,details:"Details need verification",verified:false})),
+gamepasses:[
+"2x Money","2x Mastery","Fast Boats","Dark Blade","Fruit Notifier","+1 Fruit Storage","2x Boss Drops","Private Server"
+].map(name=>({name,robux:null,verified:false}))
+};
+let data=JSON.parse(localStorage.getItem("eladmin_data")||"null")||structuredClone(original);
+let left=[],right=[];
+function save(){localStorage.setItem("eladmin_data",JSON.stringify(data))}
+function showTab(id){
+document.querySelectorAll("main section").forEach(s=>s.classList.remove("active"));
+document.getElementById(id).classList.add("active");
+document.querySelectorAll("nav button").forEach(b=>b.classList.toggle("active",b.dataset.tab===id));
+if(id==="calculator")setupSelects();
 }
-function fmt(v){
- if(v===null||v===undefined||v==="")return "Not verified";
- if(v>=1000)return (v/1000).toFixed(v%1000===0?0:2)+"B";
- if(v>=1)return v+"M";
- return (v*1000)+"K";
+document.querySelectorAll("nav button").forEach(b=>b.addEventListener("click",()=>showTab(b.dataset.tab)));
+function money(v){return v===null||v===undefined?"Unverified":Number(v).toLocaleString()+" (unit not specified)"}
+function fruitCard(f,permanent=false){
+return `<div class="card"><div class="emoji">${f.icon}</div><h3>${f.name}${permanent?" (Perm)":""}</h3><div class="value">${money(permanent?f.permValue:f.value)}</div><div class="demand">Demand: ${f.demand||"Unverified"}</div><p class="note">${f.verified?"Verified entry":"Not verified"}</p></div>`
 }
-function render(){
- const q=document.getElementById("search").value.toLowerCase();
- const list=data.map(getItem).filter(x=>x.cat===category&&x.name.toLowerCase().includes(q));
- const box=document.getElementById("cards");
- if(category==="Mutations"){
-  box.innerHTML='<div class="section"><h3>Mutation catalogue</h3><p class="notice">Mutation entries need verified game data. They have not been added yet. We can add confirmed mutation names and values in a later update.</p></div>';
-  return;
- }
- box.innerHTML=list.map(x=>{
-  let v=version==="perm"&&x.cat==="Fruits"?x.perm:x.value;
-  return `<div class="card">
-   <h3>${x.name}</h3>
-   <div class="value">${fmt(v)}</div>
-   <div class="small">${version==="perm"&&x.cat==="Fruits"?"Permanent value":"Trading value"}</div>
-   <div class="tag">${x.demand?("Demand "+x.demand+"/10"):"Demand not verified"}</div>
-   <div class="small">Robux: ${x.robux??"Not verified"}</div>
-  </div>`;
- }).join("")||"<p>No matching items found.</p>";
+function renderFruits(){
+let q=document.getElementById("fruitSearch").value.toLowerCase();
+let list=data.fruits.filter(f=>f.name.toLowerCase().includes(q));
+if(document.getElementById("fruitSort").value==="value")list.sort((a,b)=>(b.value||-1)-(a.value||-1));
+document.getElementById("fruitGrid").innerHTML=list.map(f=>fruitCard(f)).join("");
 }
-function setCategory(c,b){
- category=c;
- document.querySelectorAll("#values .tabs:first-of-type button").forEach(x=>x.classList.remove("active"));
- b.classList.add("active");
- document.getElementById("versionTabs").style.display=c==="Fruits"?"flex":"none";
- render();
+function renderAll(){
+renderFruits();
+document.getElementById("permGrid").innerHTML=data.fruits.map(f=>fruitCard(f,true)).join("");
+document.getElementById("skinGrid").innerHTML=data.skins.map(s=>`<div class="card"><div class="emoji">🎨</div><h3>${s.name}</h3><p class="value">${money(s.value)}</p><p class="note">${s.verified?"Verified":"Not verified"}</p></div>`).join("");
+document.getElementById("mutationGrid").innerHTML=data.mutations.map(m=>`<div class="card"><div class="emoji">🧬</div><h3>${m.name}</h3><p>${m.details}</p><p class="note">${m.verified?"Verified":"Not verified"}</p></div>`).join("");
+document.getElementById("passGrid").innerHTML=data.gamepasses.map(p=>`<div class="card"><div class="emoji">💎</div><h3>${p.name}</h3><div class="value">${p.robux===null?"Price unverified":p.robux+" Robux"}</div><p class="note">${p.verified?"Verified":"Not verified"}</p></div>`).join("");
+setupSelects();
 }
-function setVersion(v,b){
- version=v;
- document.querySelectorAll("#versionTabs button").forEach(x=>x.classList.remove("active"));
- b.classList.add("active");render();
+function setupSelects(){
+["leftSelect","rightSelect"].forEach(id=>{
+let el=document.getElementById(id);
+if(!el)return;
+let old=el.value;
+el.innerHTML=data.fruits.map((f,i)=>`<option value="${i}">${f.icon} ${f.name} — ${money(f.value)}</option>`).join("");
+if(old)el.value=old;
+});
 }
-function showPage(id,b){
- document.querySelectorAll("main>div").forEach(x=>x.classList.add("hidden"));
- document.getElementById(id).classList.remove("hidden");
- document.querySelectorAll("nav button").forEach(x=>x.classList.remove("active"));
- b.classList.add("active");
- if(id==="admin")fillEditor();
+function addTrade(side){
+let id=side==="left"?"leftSelect":"rightSelect";
+let index=Number(document.getElementById(id).value);
+(side==="left"?left:right).push(index);
+renderTrade();
 }
-function calculate(){
- let a=Number(document.getElementById("yourValue").value);
- let b=Number(document.getElementById("theirValue").value);
- let r=document.getElementById("tradeResult");
- if(!a||!b){r.textContent="Enter both values first.";return;}
- let diff=Math.abs(a-b)/Math.max(a,b)*100;
- let verdict=diff<=5?"FAIR":a>b?"YOU OVERPAY":"YOU WIN";
- r.textContent=verdict+" • Difference: "+diff.toFixed(1)+"%";
+function renderTrade(){
+function sideHTML(arr,id){
+document.getElementById(id).innerHTML=arr.map((n,i)=>`<div class="trade-item"><span>${data.fruits[n].icon} ${data.fruits[n].name} · ${money(data.fruits[n].value)}</span><button onclick="removeTrade('${id}',${i})">Remove</button></div>`).join("");
 }
-function fillEditor(){
- document.getElementById("editItem").innerHTML=data.map(x=>`<option>${x.name}</option>`).join("");
- loadEdit();
+sideHTML(left,"leftItems");sideHTML(right,"rightItems");
+let total=a=>a.reduce((s,i)=>s+(Number(data.fruits[i].value)||0),0);
+let known=a=>a.every(i=>Number.isFinite(Number(data.fruits[i].value))&&data.fruits[i].verified);
+let l=total(left),r=total(right);
+document.getElementById("leftTotal").textContent=known(left)?l.toLocaleString():"Some values unverified";
+document.getElementById("rightTotal").textContent=known(right)?r.toLocaleString():"Some values unverified";
+let result="Add fruits to compare",diff="";
+if(left.length&&right.length){
+if(!known(left)||!known(right)){result="Values need verification";diff="Cannot calculate a reliable W/F/L result yet."}
+else {let delta=r-l;result=Math.abs(delta)<0.001?"FAIR TRADE":delta>0?"YOU WIN":"YOU LOSE";diff="Difference: "+Math.abs(delta).toLocaleString()+" value units"}
 }
-function loadEdit(){
- let name=document.getElementById("editItem").value;
- let x=getItem(data.find(i=>i.name===name)||{});
- document.getElementById("editValue").value=x.value??"";
- document.getElementById("editPerm").value=x.perm??"";
- document.getElementById("editDemand").value=x.demand??"";
- document.getElementById("editRobux").value=x.robux??"";
+document.getElementById("tradeResult").textContent=result;
+document.getElementById("tradeDifference").textContent=diff;
 }
-document.getElementById("editItem").addEventListener("change",loadEdit);
-function saveEdit(){
- let name=document.getElementById("editItem").value;
- overrides[name]={
-  value:document.getElementById("editValue").value===""?null:Number(document.getElementById("editValue").value),
-  perm:document.getElementById("editPerm").value===""?null:Number(document.getElementById("editPerm").value),
-  demand:document.getElementById("editDemand").value===""?null:Number(document.getElementById("editDemand").value),
-  robux:document.getElementById("editRobux").value===""?null:Number(document.getElementById("editRobux").value)
- };
- localStorage.setItem("eladminValues",JSON.stringify(overrides));
- document.getElementById("saved").textContent="Saved locally on this device.";
- render();
+function removeTrade(id,i){(id==="leftItems"?left:right).splice(i,1);renderTrade()}
+function exportData(){document.getElementById("jsonInput").value=JSON.stringify(data,null,2);document.getElementById("adminMessage").textContent="Data exported into the text box."}
+function importData(){
+try{
+let x=JSON.parse(document.getElementById("jsonInput").value);
+if(!x.fruits||!x.skins||!x.mutations||!x.gamepasses)throw Error("Missing required data sections");
+data=x;save();renderAll();document.getElementById("adminMessage").textContent="Imported and saved in this browser.";
+}catch(e){document.getElementById("adminMessage").textContent="Import failed: "+e.message}
 }
-render();
+function resetData(){if(confirm("Reset all local data?")){data=structuredClone(original);save();renderAll();document.getElementById("adminMessage").textContent="Reset complete."}}
+renderAll();
+renderTrade();
 </script>
 </body>
 </html>
